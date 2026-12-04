@@ -752,6 +752,8 @@
 
     if (!nombreInput.value.trim()) { nombreInput.reportValidity(); return; }
     if (!cifInput.value.trim()) { cifInput.reportValidity(); return; }
+    // Si el cliente eligió un artículo pero no pulsó «Añadir», lo añadimos automáticamente.
+    if (articuloSelect.value && (articuloSelect.value !== 'Otro' || otroInput.value.trim())) { addItem(); }
 
     if (cart.length === 0) {
       cartWarning.classList.remove('hidden');
